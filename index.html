@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APCA — Screen Design Presentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,500;0,8..60,700;0,8..60,800;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --forest: #3a6b4e;
+    --sage: #7da88a;
+    --plum: #6b4c7d;
+    --lavender: #9b7bb5;
+    --warm-cream: #faf7f2;
+    --sand: #ede6da;
+    --slate: #4a4a4a;
+    --warm-brown: #8b7355;
+    --terracotta: #c47a4a;
+    --charcoal: #2a2a2a;
+    --deep-teal: #2d5a5a;
+    --sky: #87b5c4;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+    overflow-y: scroll;
+  }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--charcoal);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { font-family: 'Source Serif 4', serif; }
+
+  .slide {
+    height: 100vh;
+    scroll-snap-align: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ─── NAV ─── */
+  .nav-dots {
+    position: fixed;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 100;
+  }
+
+  .nav-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    border: 1.5px solid rgba(255,255,255,0.35);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .nav-dot:hover, .nav-dot.active {
+    background: var(--sage);
+    border-color: var(--sage);
+    transform: scale(1.4);
+    box-shadow: 0 0 12px rgba(125,168,138,0.5);
+  }
+
+  .slide-counter {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    background: rgba(42,42,42,0.7);
+    backdrop-filter: blur(10px);
+    padding: 8px 22px;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up.d1 { transition-delay: 0.1s; }
+  .fade-up.d2 { transition-delay: 0.2s; }
+  .fade-up.d3 { transition-delay: 0.3s; }
+  .fade-up.d4 { transition-delay: 0.4s; }
+  .fade-up.d5 { transition-delay: 0.5s; }
+  .fade-up.d6 { transition-delay: 0.6s; }
+
+  .section-tag {
+    display: inline-block;
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    width: fit-content;
+  }
+
+  .section-tag--light {
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.7);
+  }
+
+  .section-tag--dark {
+    background: rgba(58,107,78,0.1);
+    color: var(--forest);
+  }
+
+  /* ════════════════════════════════════════════
+     COVER
+     ════════════════════════════════════════════ */
+  .slide--cover {
+    background: linear-gradient(160deg, #1e3a2a 0%, #2d5a3e 40%, #3a6b4e 100%);
+    padding: 60px;
+  }
+
+  .cover-texture {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse at 25% 85%, rgba(125,168,138,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 75% 15%, rgba(107,76,125,0.06) 0%, transparent 50%);
+  }
+
+  .cover-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.025;
+    background-image:
+      repeating-linear-gradient(
+        120deg,
+        transparent,
+        transparent 80px,
+        rgba(255,255,255,0.4) 80px,
+        rgba(255,255,255,0.4) 81px
+      );
+  }
+
+  .slide--cover .slide-inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    max-width: 1320px;
+  }
+
+  .cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 48px;
+  }
+
+  .cover-badge svg { opacity: 0.7; }
+
+  .cover-divider {
+    width: 50px;
+    height: 3px;
+    background: var(--sage);
+    margin: 0 auto 36px;
+    border-radius: 3px;
+  }
+
+  .cover-project {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 20px;
+  }
+
+  .cover-title {
+    font-size: clamp(40px, 5.5vw, 72px);
+    font-weight: 800;
+    color: var(--warm-cream);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--sky);
+  }
+
+  .cover-subtitle {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 12px;
+  }
+
+  .cover-meta {
+    margin-top: 52px;
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .cover-meta span { font-weight: 500; color: rgba(255,255,255,0.55); }
+
+  /* ════════════════════════════════════════════
+     CHARACTER DESIGN
+     ════════════════════════════════════════════ */
+  .slide--characters {
+    background: linear-gradient(160deg, #f0f4f1, #f5f0ea);
+    padding: 60px;
+  }
+
+  .char-layout {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 80px;
+    align-items: center;
+    width: 100%;
+    max-width: 1320px;
+  }
+
+  .char-image {
+    width: 100%;
+    border-radius: 24px;
+    box-shadow: 0 32px 80px rgba(58,107,78,0.1);
+  }
+
+  .char-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .char-right h2 {
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700;
+    color: var(--forest);
+    line-height: 1.15;
+  }
+
+  .char-right h2 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--plum);
+  }
+
+  .char-description {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--slate);
+  }
+
+  .char-traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .char-trait {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: white;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--forest);
+    box-shadow: 0 2px 12px rgba(58,107,78,0.06);
+  }
+
+  .char-trait::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sage);
+  }
+
+  /* ════════════════════════════════════════════
+     SCREEN SLIDES
+     ════════════════════════════════════════════ */
+  .slide--screen {
+    background: var(--charcoal);
+    padding: 0;
+  }
+
+  .slide--screen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: absolute;
+    inset: 0;
+    padding: 40px;
+    opacity: 0;
+    transform: scale(0.97);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .slide--screen.visible img {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .screen-label {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    background: rgba(42,42,42,0.6);
+    backdrop-filter: blur(8px);
+    padding: 6px 18px;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.06);
+    white-space: nowrap;
+  }
+
+  /* ════════════════════════════════════════════
+     CHARACTER PROFILES
+     ════════════════════════════════════════════ */
+  .slide--profiles {
+    background: linear-gradient(170deg, #f5f2ed, #eef3f0);
+    padding: 60px 40px;
+  }
+
+  .profiles-inner {
+    width: 100%;
+    max-width: 1320px;
+  }
+
+  .profiles-duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    width: 100%;
+  }
+
+  .profile-card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(58,107,78,0.07);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .profile-image-wrap {
+    height: 320px;
+    background: linear-gradient(180deg, #f0f4f1 0%, #e8ece9 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .profile-image-wrap img {
+    height: 300px;
+    width: auto;
+    object-fit: contain;
+    object-position: bottom center;
+  }
+
+  .profile-info {
+    padding: 28px 32px 32px;
+    flex: 1;
+  }
+
+  .profile-name-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 4px;
+  }
+
+  .profile-info h3 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--forest);
+  }
+
+  .profile-ethnicity {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--slate);
+    opacity: 0.5;
+  }
+
+  .profile-role {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--plum);
+    margin-bottom: 18px;
+  }
+
+  .profile-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 10px;
+  }
+
+  .profile-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .profile-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    background: var(--warm-cream);
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--slate);
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav-dots" id="navDots">
+  <div class="nav-dot active" data-slide="0"></div>
+  <div class="nav-dot" data-slide="1"></div>
+  <div class="nav-dot" data-slide="2"></div>
+  <div class="nav-dot" data-slide="3"></div>
+  <div class="nav-dot" data-slide="4"></div>
+  <div class="nav-dot" data-slide="5"></div>
+  <div class="nav-dot" data-slide="6"></div>
+  <div class="nav-dot" data-slide="7"></div>
+</nav>
+
+<div class="slide-counter" id="slideCounter">01 / 08</div>
+
+
+<!-- 1 — COVER -->
+<section class="slide slide--cover" id="slide-0">
+  <div class="cover-texture"></div>
+  <div class="cover-pattern"></div>
+  <div class="slide-inner">
+    <div class="cover-badge fade-up">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      APCA
+    </div>
+    <div class="cover-divider fade-up d1"></div>
+    <div class="cover-project fade-up d2">Screen Design Presentation</div>
+    <h1 class="cover-title fade-up d3">Healthy Smiles<br><em>Strong Communities</em></h1>
+    <p class="cover-subtitle fade-up d4">Animated Video — Character &amp; Scene Design</p>
+    <div class="cover-meta fade-up d5">
+      <div>Client <span>APCA</span></div>
+      <div>Date <span>June 2026</span></div>
+      <div>Phase <span>Screen Design</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 2 — CHARACTER DESIGN -->
+<section class="slide slide--characters" id="slide-1">
+  <div class="char-layout">
+    <div class="fade-up">
+      <img class="char-image" src="assets/characters.png" alt="Character designs">
+    </div>
+    <div class="char-right">
+      <span class="section-tag section-tag--dark fade-up">Character Design</span>
+      <h2 class="fade-up d1">Warm, inclusive<br><em>&amp; community-driven</em></h2>
+      <p class="char-description fade-up d2">
+        A diverse cast of characters representing Alaska's communities — from healthcare providers to families of all ages.
+        Approachable illustration style designed to build trust and connect with viewers.
+      </p>
+      <div class="char-traits fade-up d3">
+        <span class="char-trait">Community-focused</span>
+        <span class="char-trait">All ages represented</span>
+        <span class="char-trait">Inclusive design</span>
+        <span class="char-trait">Healthcare context</span>
+        <span class="char-trait">Warm &amp; approachable</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 3 — SCREEN 1: Dental Office -->
+<section class="slide slide--screen" id="slide-2">
+  <img src="assets/screen1.png" alt="Dental office scene — family visit">
+  <div class="screen-label">Screen 01 — Dental Office Visit</div>
+</section>
+
+<!-- 4 — SCREEN 2: Dental Office Alt -->
+<section class="slide slide--screen" id="slide-3">
+  <img src="assets/screen2.png" alt="Dental office scene — care moment">
+  <div class="screen-label">Screen 02 — Care Moment</div>
+</section>
+
+<!-- 5 — SCREEN 3: Waiting Room -->
+<section class="slide slide--screen" id="slide-4">
+  <img src="assets/screen3.png" alt="Clinic waiting room scene">
+  <div class="screen-label">Screen 03 — Community Clinic</div>
+</section>
+
+
+<!-- 6 — PROFILES: Dr. Nora & Mateo -->
+<section class="slide slide--profiles" id="slide-5">
+  <div class="profiles-inner">
+    <div class="profiles-duo">
+      <div class="profile-card fade-up">
+        <div class="profile-image-wrap">
+          <img src="assets/dr-nora.png" alt="Dr. Nora">
+        </div>
+        <div class="profile-info">
+          <div class="profile-name-row"><h3>Dr. Nora</h3><span class="profile-ethnicity">Alaska Native</span></div>
+          <div class="profile-role">Dentist / Community Provider</div>
+          <div class="profile-section-label">Appearance</div>
+          <div class="profile-details">
+            <span class="profile-tag">Light purple scrub top</span>
+            <span class="profile-tag">Dark purple scrub bottoms</span>
+            <span class="profile-tag">Black tennis shoes</span>
+            <span class="profile-tag">Native earrings</span>
+            <span class="profile-tag">Dark brown hair in ponytail</span>
+          </div>
+        </div>
+      </div>
+      <div class="profile-card fade-up d2">
+        <div class="profile-image-wrap">
+          <img src="assets/Mateo.png" alt="Mateo">
+        </div>
+        <div class="profile-info">
+          <div class="profile-name-row"><h3>Mateo</h3><span class="profile-ethnicity">Latino</span></div>
+          <div class="profile-role">Father, early 30s</div>
+          <div class="profile-section-label">Appearance</div>
+          <div class="profile-details">
+            <span class="profile-tag">Olive green jacket over gray tee</span>
+            <span class="profile-tag">Blue jeans</span>
+            <span class="profile-tag">ExtraTuf boots</span>
+            <span class="profile-tag">Short black hair</span>
+            <span class="profile-tag">Facial hair scruff</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 — PROFILES: Lily & Aaliyah -->
+<section class="slide slide--profiles" id="slide-6">
+  <div class="profiles-inner">
+    <div class="profiles-duo">
+      <div class="profile-card fade-up">
+        <div class="profile-image-wrap">
+          <img src="assets/Lily.png" alt="Lily">
+        </div>
+        <div class="profile-info">
+          <div class="profile-name-row"><h3>Lily</h3><span class="profile-ethnicity">Latina</span></div>
+          <div class="profile-role">5 years old</div>
+          <div class="profile-section-label">Appearance</div>
+          <div class="profile-details">
+            <span class="profile-tag">Pink leggings</span>
+            <span class="profile-tag">Gray "Alaska" sweater</span>
+            <span class="profile-tag">White closed-toed shoes</span>
+            <span class="profile-tag">Shoulder-length straight light brown hair</span>
+          </div>
+        </div>
+      </div>
+      <div class="profile-card fade-up d2">
+        <div class="profile-image-wrap">
+          <img src="assets/Aaliyah.png" alt="Aaliyah">
+        </div>
+        <div class="profile-info">
+          <div class="profile-name-row"><h3>Aaliyah</h3><span class="profile-ethnicity">Black</span></div>
+          <div class="profile-role">Expectant mother, late 20s</div>
+          <div class="profile-section-label">Appearance</div>
+          <div class="profile-details">
+            <span class="profile-tag">White long sleeve shirt</span>
+            <span class="profile-tag">Light brown maternity sweater</span>
+            <span class="profile-tag">Black leggings</span>
+            <span class="profile-tag">Black professional boots</span>
+            <span class="profile-tag">Mid-length braids</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 — PROFILES: Jordan & Carol -->
+<section class="slide slide--profiles" id="slide-7">
+  <div class="profiles-inner">
+    <div class="profiles-duo">
+      <div class="profile-card fade-up">
+        <div class="profile-image-wrap">
+          <img src="assets/Jordan.png" alt="Jordan">
+        </div>
+        <div class="profile-info">
+          <div class="profile-name-row"><h3>Jordan</h3><span class="profile-ethnicity">Asian</span></div>
+          <div class="profile-role">College student, early 20s</div>
+          <div class="profile-section-label">Appearance</div>
+          <div class="profile-details">
+            <span class="profile-tag">Navy blue T-shirt</span>
+            <span class="profile-tag">Khaki pants</span>
+            <span class="profile-tag">Brown shoes</span>
+            <span class="profile-tag">Headphones around neck</span>
+            <span class="profile-tag">Well-groomed brown hair</span>
+          </div>
+        </div>
+      </div>
+      <div class="profile-card fade-up d2">
+        <div class="profile-image-wrap">
+          <img src="assets/Carol.png" alt="Carol">
+        </div>
+        <div class="profile-info">
+          <div class="profile-name-row"><h3>Carol</h3><span class="profile-ethnicity">White</span></div>
+          <div class="profile-role">Retired, 70s</div>
+          <div class="profile-section-label">Appearance</div>
+          <div class="profile-details">
+            <span class="profile-tag">Green button-down blouse</span>
+            <span class="profile-tag">Blue jeans</span>
+            <span class="profile-tag">Light brown orthopedic shoes</span>
+            <span class="profile-tag">White hair</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.nav-dot');
+  const counter = document.getElementById('slideCounter');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const index = [...slides].indexOf(entry.target);
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+        counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+        entry.target.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+        if (entry.target.classList.contains('slide--screen')) {
+          entry.target.classList.add('visible');
+        }
+      }
+    });
+  }, { threshold: 0.35 });
+
+  slides.forEach(s => observer.observe(s));
+
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const idx = parseInt(dot.dataset.slide);
+      slides[idx].scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
